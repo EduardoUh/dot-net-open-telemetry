@@ -1,0 +1,43 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36811.4 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OpenTelemetryDotNet.Api", "OpenTelemetryDotNet.Api\OpenTelemetryDotNet.Api.csproj", "{FFBE4E3D-8F7E-4DC7-9C6D-23333D33B945}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OpenTelemetryDotNet.Domain", "OpenTelemetryDotNet.Domain\OpenTelemetryDotNet.Domain.csproj", "{721C3A6A-9613-48B0-9331-A47618E35CFA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OpenTelemetryDotNet.Application", "OpenTelemetryDotNet.Application\OpenTelemetryDotNet.Application.csproj", "{E3A34E46-C269-42DC-880B-EC3961966953}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OpenTelemetryDotNet.Infrastructure", "OpenTelemetryDotNet.Infrastructure\OpenTelemetryDotNet.Infrastructure.csproj", "{DEF01678-8DB0-4F2E-83F9-74567101B086}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{FFBE4E3D-8F7E-4DC7-9C6D-23333D33B945}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FFBE4E3D-8F7E-4DC7-9C6D-23333D33B945}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FFBE4E3D-8F7E-4DC7-9C6D-23333D33B945}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FFBE4E3D-8F7E-4DC7-9C6D-23333D33B945}.Release|Any CPU.Build.0 = Release|Any CPU
+		{721C3A6A-9613-48B0-9331-A47618E35CFA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{721C3A6A-9613-48B0-9331-A47618E35CFA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{721C3A6A-9613-48B0-9331-A47618E35CFA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{721C3A6A-9613-48B0-9331-A47618E35CFA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E3A34E46-C269-42DC-880B-EC3961966953}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E3A34E46-C269-42DC-880B-EC3961966953}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E3A34E46-C269-42DC-880B-EC3961966953}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E3A34E46-C269-42DC-880B-EC3961966953}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DEF01678-8DB0-4F2E-83F9-74567101B086}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DEF01678-8DB0-4F2E-83F9-74567101B086}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DEF01678-8DB0-4F2E-83F9-74567101B086}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DEF01678-8DB0-4F2E-83F9-74567101B086}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {8B9729BE-FDA6-4470-96C1-D9647CD990E4}
+	EndGlobalSection
+EndGlobal

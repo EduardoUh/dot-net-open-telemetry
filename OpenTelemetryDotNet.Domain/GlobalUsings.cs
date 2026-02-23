@@ -1,0 +1,1 @@
+﻿global using OpenTelemetryDotNet.Domain.Common;
