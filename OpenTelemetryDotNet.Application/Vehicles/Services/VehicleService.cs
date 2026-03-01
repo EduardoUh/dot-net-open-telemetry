@@ -1,4 +1,4 @@
-﻿using OpenTelemetryDotNet.Domain.Vehicles.Entities;
+﻿using OpenTelemetryDotNet.Application.Vehicles.DTOs;
 using OpenTelemetryDotNet.Domain.Vehicles.Persistence;
 
 namespace OpenTelemetryDotNet.Application.Vehicles.Services;
@@ -9,12 +9,14 @@ public class VehicleService
 {
     private readonly IVehicleRepository _vehicleRepository = vehicleRepository;
 
-    public async Task<bool> AddVehicle(Vehicle vehicle, CancellationToken cancellationToken = default)
+    public async Task<bool> AddVehicle(CreateVehicleDTO vehicleDTO, CancellationToken cancellationToken = default)
     {
-        if (await _vehicleRepository.ExistsByPlatesAsync(vehicle.Plates, cancellationToken))
+        if (await _vehicleRepository.ExistsByPlatesAsync(vehicleDTO.Plates, cancellationToken))
         {
             return true;
         }
+
+        var vehicle = vehicleDTO.ToVehicleEntity();
 
         vehicle = await _vehicleRepository.CreateAsync(vehicle, cancellationToken);
 
@@ -24,16 +26,21 @@ public class VehicleService
         return true;
     }
 
-    public async Task<Vehicle?> GetVehicleById(int id, CancellationToken cancellationToken = default)
+    public async Task<VehicleDTO?> GetVehicleById(int id, CancellationToken cancellationToken = default)
     {
-        return await _vehicleRepository.GetByIdAsync(id, cancellationToken);
+        var vehicle = await _vehicleRepository.GetByIdAsync(id, cancellationToken);
+
+        if (vehicle is null)
+            return null;
+
+        return vehicle.ToVehicleDTO();
     }
 
-    public async Task<bool> UpdateVehicle(Vehicle vehicle, CancellationToken cancellationToken = default)
+    public async Task<bool> UpdateVehicle(UpdateVehicleDTO vehicleDTO, CancellationToken cancellationToken = default)
     {
-        if (await _vehicleRepository.IsPlateAssinedToADifferentCarAsync(vehicle.Plates, vehicle.Id, cancellationToken))
+        if (await _vehicleRepository.IsPlateAssinedToADifferentCarAsync(vehicleDTO.Plates, vehicleDTO.Id, cancellationToken))
             return false;
 
-        return await _vehicleRepository.UpdateAsync(vehicle, cancellationToken);
+        return await _vehicleRepository.UpdateAsync(vehicleDTO.ToVehicleEntity(), cancellationToken);
     }
 }
