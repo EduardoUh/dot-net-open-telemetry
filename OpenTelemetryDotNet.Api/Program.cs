@@ -1,12 +1,10 @@
-using Microsoft.AspNetCore.Mvc;
 using Npgsql;
 using OpenTelemetry.Exporter;
 using OpenTelemetry.Metrics;
 using OpenTelemetry.Resources;
 using OpenTelemetry.Trace;
+using OpenTelemetryDotNet.Api.Endpoints;
 using OpenTelemetryDotNet.Application;
-using OpenTelemetryDotNet.Application.Vehicles.Services;
-using OpenTelemetryDotNet.Domain.Vehicles.Entities;
 using OpenTelemetryDotNet.Infrastructure;
 
 const string ServiceName = "OpenTelemetryDotNet";
@@ -67,16 +65,6 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-app.MapPost("/api/v1/vehicles", async ([FromBody] Vehicle vehicle, [FromServices] IVehicleService vehicleService, CancellationToken cancellationToken) =>
-{
-    var isSuccess = await vehicleService.AddVehicle(vehicle, cancellationToken);
-
-    if (!isSuccess)
-        return Results.BadRequest("Vehicle was not created");
-
-    return Results.Created();
-})
-.WithName("Create vehicle")
-.WithOpenApi();
+app.MapVehicleEndpoints();
 
 app.Run();
