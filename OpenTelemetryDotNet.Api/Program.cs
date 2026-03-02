@@ -1,5 +1,5 @@
 using Npgsql;
-using OpenTelemetry.Exporter;
+using OpenTelemetry;
 using OpenTelemetry.Metrics;
 using OpenTelemetry.Resources;
 using OpenTelemetry.Trace;
@@ -20,7 +20,6 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddApplicationServices();
 builder.Services.AddInfrastructureServices(builder.Configuration);
 
-
 builder.Services.AddOpenTelemetry()
                 .ConfigureResource(resource => resource
                 .AddService(
@@ -37,22 +36,15 @@ builder.Services.AddOpenTelemetry()
                         options.Filter = ctx => !ctx.Request.Path.StartsWithSegments("/");
                     })
                     .AddNpgsql()
-                    .AddSource("Application")
-                    .AddOtlpExporter(options =>
-                    {
-                        options.Endpoint = exporterEndpoint;
-                    });
+                    .AddSource("Application");
                 })
                 .WithMetrics(metrics =>
                 {
                     metrics.AddAspNetCoreInstrumentation()
                            .AddRuntimeInstrumentation()
-                           .AddOtlpExporter(options =>
-                           {
-                               options.Endpoint = exporterEndpoint;
-                               options.Protocol = OtlpExportProtocol.Grpc;
-                           });
-                });
+                           .AddNpgsqlInstrumentation();
+                })
+                .UseOtlpExporter();
 
 var app = builder.Build();
 
